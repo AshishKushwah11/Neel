@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XY Responsive Navbar</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: Arial, sans-serif;
+}
+
+/* ===== TOP NAVBAR ===== */
+.xy-navbar{
+  height:60px;
+  padding:0 16px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid #ddd;
+  background:#fff;
+}
+
+.xy-logo{
+  font-size:18px;
+  font-weight:bold;
+}
+
+.xy-nav-links{
+  display:none;
+}
+
+.xy-nav-links a{
+  margin-left:20px;
+  text-decoration:none;
+  color:#333;
+  font-size:15px;
+  font-weight:500;
+}
+
+.xy-hamburger{
+  font-size:26px;
+  cursor:pointer;
+}
+
+/* ===== MOBILE MENU ===== */
+.xy-mobile-menu{
+  position:fixed;
+  inset:0;
+  background:#fff;
+  transform:translateX(-100%);
+  transition:0.35s ease;
+  z-index:1000;
+  overflow-y:auto;
+}
+
+.xy-mobile-menu.xy-active{
+  transform:translateX(0);
+}
+
+.xy-menu-header{
+  height:60px;
+  padding:0 16px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid #ddd;
+  font-size:18px;
+}
+
+/* ===== PRIMARY LINKS ===== */
+.xy-common-links{
+  padding:12px 16px;
+}
+
+.xy-common-links a{
+  display:block;
+  padding:14px 0;
+  font-size:16px;
+  font-weight:500;
+  color:#111;
+  text-decoration:none;
+  border-bottom:1px solid #eee;
+}
+
+/* ===== PRODUCT SECTION ===== */
+.xy-product-section{
+  margin:20px 0px;
+  padding:14px;
+  background:#f7f7f7;
+  border-radius:12px;
+}
+
+.xy-section-label{
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:1px;
+  color:#777;
+  margin-bottom:10px;
+}
+
+/* ===== ACCORDION ===== */
+.xy-accordion-btn{
+  width:100%;
+  padding:14px;
+  margin-bottom:8px;
+  text-align:left;
+  font-weight:600;
+  background:#fff;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+.xy-accordion-content{
+  display:none;
+  padding:6px 6px 10px 6px;
+}
+
+.xy-accordion-content a{
+  display:block;
+  padding:10px;
+  text-decoration:none;
+  color:#333;
+  font-size:14px;
+  border-bottom:1px solid #eee;
+}
+
+/* ===== CTA ===== */
+.xy-cta-box{
+  padding:20px;
+  border-top:1px solid #ddd;
+  text-align:center;
+}
+
+.xy-cta-box p{
+  font-size:14px;
+  color:#444;
+}
+
+.xy-cta-btn{
+  margin-top:12px;
+  padding:12px 22px;
+  background:#000;
+  color:#fff;
+  border:none;
+  font-size:15px;
+  border-radius:6px;
+  cursor:pointer;
+}
+
+/* ===== DESKTOP ===== */
+@media(min-width:768px){
+  .xy-hamburger{
+    display:none;
+  }
+
+  .xy-nav-links{
+    display:flex;
+    align-items:center;
+  }
+
+  .xy-mobile-menu{
+    display:none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- TOP NAV -->
+<header class="xy-navbar">
+  <div class="xy-logo">NEELTECK</div>
+
+  <nav class="xy-nav-links">
+    <a href="#">Home</a>
+    <a href="#">About Us</a>
+    <a href="#">Contact</a>
+  </nav>
+
+  <div class="xy-hamburger" onclick="xyToggleMenu()">☰</div>
+</header>
+
+<!-- MOBILE MENU -->
+<div class="xy-mobile-menu" id="xyMobileMenu">
+
+  <div class="xy-menu-header">
+    <strong>Menu</strong>
+    <span style="font-size:22px;cursor:pointer" onclick="xyToggleMenu()">✕</span>
+  </div>
+
+  <!-- PRIMARY LINKS -->
+  <div class="xy-common-links">
+    <a href="#">Home</a>
+    <a href="#">About Us</a>
+    <a href="#">Contact</a>
+  </div>
+
+  <!-- PRODUCTS -->
+  <div class="xy-product-section">
+    <div class="xy-section-label">PRODUCTS</div>
+
+    <button class="xy-accordion-btn">Digital Cards</button>
+    <div class="xy-accordion-content">
+      <a href="#">Professional Card</a>
+      <a href="#">Wooden Card</a>
+      <a href="#">Smart Contact Card</a>
+      <a href="#">Social Media Card</a>
+      <a href="#">Premium Matte Card</a>
+      <a href="#">VIP Metal Card</a>
+      <a href="#">Google Review Card</a>
+    </div>
+
+    <button class="xy-accordion-btn">Nice Products</button>
+    <div class="xy-accordion-content">
+      <a href="#">Nice Card</a>
+      <a href="#">Nice Card with Mini Website</a>
+      <a href="#">Nice Sticker</a>
+      <a href="#">Nice Key Ring</a>
+      <a href="#">Nice Premium Key Ring</a>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="xy-cta-box">
+    <p>Make a personalised card in minutes</p>
+    <button class="xy-cta-btn">Create Your Card</button>
+  </div>
+
+</div>
+
+<script>
+function xyToggleMenu(){
+  document.getElementById("xyMobileMenu").classList.toggle("xy-active");
+}
+
+document.querySelectorAll(".xy-accordion-btn").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    const content = btn.nextElementSibling;
+    content.style.display =
+      content.style.display === "block" ? "none" : "block";
+  });
+});
+</script>
+
+</body>
+</html>
